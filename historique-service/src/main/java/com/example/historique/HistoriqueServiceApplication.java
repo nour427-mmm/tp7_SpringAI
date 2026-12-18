@@ -1,11 +1,14 @@
 package com.example.historique;
 
+import com.example.historique.config.HistoriqueParams;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
 @EnableFeignClients
+@EnableConfigurationProperties(HistoriqueParams.class)
 public class HistoriqueServiceApplication {
 
 	public static void main(String[] args) {

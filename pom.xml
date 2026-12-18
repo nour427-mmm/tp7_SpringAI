@@ -13,8 +13,10 @@
     <!-- a l'etape indiquee, puis rechargez Maven -->
     <modules>
          <module>eureka-service</module>  <!-- etape B.1 -->
+        <module>config-service</module>
          <module>calcul-service</module> <!-- etape C.0 -->
          <module>historique-service</module> <!-- etape C.0 -->
-        <!-- <module>gateway-service</module> --> <!-- etape E.1 -->
+        <module>gateway-service</module><!-- etape E.1 -->
+        <module>assistant-service</module>
     </modules>
 </project>

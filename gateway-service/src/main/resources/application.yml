@@ -10,8 +10,34 @@ spring:
         locator:
           enabled: true
           lower-case-service-id: true
+    loadbalancer:
+      cache:
+        ttl: 5s
 
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: http://localhost:8761/eureka
+    registry-fetch-interval-seconds: 5
+  instance:
+    instance-id: ${spring.application.name}:${server.port}
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+
+management:
+  endpoint:
+    gateway:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: calcul-service
+        url: /calcul-service/v3/api-docs
+      - name: historique-service
+        url: /historique-service/v3/api-docs
